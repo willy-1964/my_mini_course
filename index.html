@@ -112,11 +112,11 @@
         <h1 tabindex="-1">4. How the data travels</h1>
         <p>Lesson 1 described IoT as a network of everyday objects. We can now be more exact: IoT is a network of physical objects, or “things”, that have <strong>sensors</strong> and an <strong>internet connection</strong>. This lets them collect data and exchange it through <strong>cloud services</strong>.</p>
         <p>To see how, follow one reading from a smart fan in a bedroom:</p>
-        <ol>
-          <li><strong>Thing or device:</strong> the fan’s sensor measures 31&nbsp;°C.</li>
+        <ol class="route" role="list">
+          <li class="sense"><strong>Thing or device:</strong> the fan’s sensor measures 31&nbsp;°C.</li>
           <li><strong>Gateway:</strong> the reading goes over the wireless network to a gateway, which passes it on to the internet. At home, this job is often done by the Wi-Fi router.</li>
           <li><strong>Cloud:</strong> the reading is received and stored with earlier ones.</li>
-          <li><strong>Analytics:</strong> software looks for meaning in the readings. Here, it notices that the room has been getting hotter for an hour.</li>
+          <li class="decide"><strong>Analytics:</strong> software looks for meaning in the readings. Here, it notices that the room has been getting hotter for an hour.</li>
           <li><strong>User interface:</strong> an app on your phone shows the temperature and sends an alert: “Your bedroom is hot. Turn on the fan?”</li>
         </ol>
         <p>Real systems vary. Some devices connect straight to the internet, and some make simple decisions themselves without waiting for the cloud.</p>
@@ -153,20 +153,20 @@
       <!-- Slide 14 -->
       <section id="sensors-actuators" class="lesson">
         <h1 tabindex="-1">6. Sensors and actuators</h1>
-        <p>A <strong>sensor</strong> senses: it measures something about its surroundings. An <strong>actuator</strong> acts: it receives a command and makes something happen. Between them, a <strong>control centre</strong> decides what to do.</p>
+        <p>A <strong class="sense">sensor</strong> senses: it measures something about its surroundings. An <strong class="act">actuator</strong> acts: it receives a command and makes something happen. Between them, a <strong class="decide">control centre</strong> decides what to do.</p>
         <h2>Example: watering a garden</h2>
-        <ol>
-          <li>A soil moisture sensor detects that the soil is already wet enough.</li>
-          <li>The reading is sent over the network to the control centre.</li>
-          <li>The control centre sends a command to the water pump.</li>
-          <li>The pump, which is the actuator, switches off and stops delivering water.</li>
+        <ol class="route route-across" role="list">
+          <li class="sense">A soil moisture sensor detects that the soil is already wet enough.</li>
+          <li class="sense">The reading is sent over the network to the control centre.</li>
+          <li class="decide">The control centre sends a command to the water pump.</li>
+          <li class="act">The pump, which is the actuator, switches off and stops delivering water.</li>
         </ol>
         <p>When the soil dries out, the same steps can switch the pump back on.</p>
         <h2>More examples</h2>
         <table>
           <caption>Sensors and actuators you might find at home</caption>
           <thead>
-            <tr><th scope="col">Sensors measure</th><th scope="col">Actuators do</th></tr>
+            <tr><th scope="col" class="sense">Sensors measure</th><th scope="col" class="act">Actuators do</th></tr>
           </thead>
           <tbody>
             <tr><td>Temperature sensor: how hot the room is</td><td>Fan: moves the air</td></tr>
@@ -189,7 +189,7 @@
       <section id="coming-home" class="lesson">
         <h1 tabindex="-1">8. A smart home in action</h1>
         <p>Here is how several Things can work together when you drive home on a hot day.</p>
-        <ol>
+        <ol class="route" role="list">
           <li>Your <strong>car</strong> tells your <strong>house</strong> that you are nearly there.</li>
           <li>The house starts the <strong>air conditioner</strong>, so the rooms are cool when you arrive.</li>
           <li>As you reach the door, the <strong>smart lock</strong> opens it for you.</li>
@@ -205,9 +205,9 @@
       <section id="inside-a-thing" class="lesson">
         <h1 tabindex="-1">9. Inside a Thing</h1>
         <p>Look inside a typical sensing device and you will find three main parts. Data passes through them in this order:</p>
-        <ol>
-          <li><strong>Sensor:</strong> takes the measurement, such as a temperature.</li>
-          <li><strong>Microcontroller:</strong> processes the measurement.</li>
+        <ol class="route route-across" role="list">
+          <li class="sense"><strong>Sensor:</strong> takes the measurement, such as a temperature.</li>
+          <li class="decide"><strong>Microcontroller:</strong> processes the measurement.</li>
           <li><strong>Transceiver:</strong> sends the result out, often by Wi-Fi.</li>
         </ol>
         <p>You can compare them to a person. The sensor is like your senses, the microcontroller is like your brain, and the transceiver is like your voice and ears.</p>

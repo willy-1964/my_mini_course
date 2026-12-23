@@ -7,12 +7,13 @@
 
 ## Project Structure
 
-Everything is at the top level. Update this list as files are added.
+Update this list as files are added.
 
 - `index.html`: the page, with one `<section class="lesson">` per lesson, plus
   the quiz
 - `styles.css`: layout and the light and dark theme colours
 - `script.js`: theme button, switching between lessons, and quiz scoring
+- `fonts/`: the Overpass font and its licence, so nothing loads from other sites
 - `CLAUDE.md`: this file
 
 ## Key Requirements

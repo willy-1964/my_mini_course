@@ -116,6 +116,7 @@ quizForm.addEventListener("submit", (event) => {
       .querySelector(`input[value="${question.dataset.answer}"]`)
       .closest("label");
     question.classList.add(isCorrect ? "correct" : "incorrect");
+    rightLabel.classList.add("right-answer");
     question.querySelector(".result").textContent = isCorrect
       ? "Correct."
       : `Not quite. The answer is “${rightLabel.textContent.trim()}”.`;
@@ -135,6 +136,7 @@ quizForm.addEventListener("submit", (event) => {
 quizForm.addEventListener("reset", () => {
   questions.forEach((question) => {
     question.classList.remove("correct", "incorrect");
+    question.querySelector(".right-answer")?.classList.remove("right-answer");
     question.querySelector(".feedback").hidden = true;
     question.querySelectorAll("input").forEach((input) => {
       input.disabled = false;
