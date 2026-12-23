@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Introduction to the Internet of Things</title>
+  <meta name="description" content="A short course on what the Internet of Things is and how it works.">
+  <script>
+    // Runs before the page is drawn, so a saved dark theme doesn't flash white first.
+    try {
+      if (localStorage.getItem("theme") === "dark") {
+        document.documentElement.dataset.theme = "dark";
+      }
+    } catch (error) { /* Storage is blocked: stay on the light theme. */ }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <p class="site-title">Introduction to the Internet of Things</p>
+    <button type="button" id="theme-button" hidden>Use dark theme</button>
+  </header>
+
+  <div class="layout">
+    <nav aria-label="Lessons">
+      <!-- On phones the list folds away. script.js opens it on wider screens. -->
+      <details id="lesson-menu" open>
+        <summary>Lessons</summary>
+        <ul>
+          <li><a href="#start">Start here</a></li>
+          <li><a href="#what-is-iot">1. What is the Internet of Things?</a></li>
+          <li><a href="#singapore">2. IoT in Singapore</a></li>
+          <li><a href="#growth">3. How IoT has grown</a></li>
+          <li><a href="#data-journey">4. How the data travels</a></li>
+          <li><a href="#things">5. What counts as a Thing?</a></li>
+          <li><a href="#sensors-actuators">6. Sensors and actuators</a></li>
+          <li><a href="#internet">7. What is the internet?</a></li>
+          <li><a href="#coming-home">8. A smart home in action</a></li>
+          <li><a href="#inside-a-thing">9. Inside a Thing</a></li>
+          <li><a href="#what-parts-do">10. What each part does</a></li>
+          <li><a href="#quiz">Recap and quiz</a></li>
+        </ul>
+      </details>
+    </nav>
+
+    <main>
+      <section id="start" class="lesson">
+        <h1 tabindex="-1">Start here</h1>
+        <p>A fan that switches itself on when the room gets hot. A fridge that tells your phone the milk is running out. Both are part of the Internet of Things, usually shortened to IoT.</p>
+        <p>This course has ten short lessons and a quiz. By the end, you should be able to explain in your own words:</p>
+        <ul>
+          <li>what the Internet of Things is</li>
+          <li>how data gets from a device to the person using it</li>
+          <li>the difference between a sensor and an actuator</li>
+          <li>what is inside a connected device, and what each part does</li>
+        </ul>
+      </section>
+
+      <!-- Slide 7 -->
+      <section id="what-is-iot" class="lesson">
+        <h1 tabindex="-1">1. What is the Internet of Things?</h1>
+        <p>The <strong>Internet of Things</strong> is a network of everyday objects, often ones found at home. They are connected to the internet, to devices such as smartphones and tablets, and to each other.</p>
+        <p>Being connected is only half of it. These objects also have technology inside them that lets them notice what is happening around them and respond.</p>
+        <h2>Example: two fans</h2>
+        <p>An ordinary fan does nothing until you press its switch. A smart fan can measure the temperature, turn itself on when the room gets hot, and let you check or change it from your phone. Both move air, but only the smart fan is part of the Internet of Things.</p>
+        <h2>Key term</h2>
+        <dl>
+          <dt>Network</dt>
+          <dd>A group of devices that are linked so they can send information to each other.</dd>
+        </dl>
+      </section>
+
+      <!-- Slide 8 -->
+      <section id="singapore" class="lesson">
+        <h1 tabindex="-1">2. IoT in Singapore</h1>
+        <p>Singapore uses connected technology in public services as part of a national effort called <strong>Smart Nation</strong>. You may have used some of these examples yourself.</p>
+        <ul>
+          <li><strong>Contactless fare payment:</strong> you tap a card or phone on a reader, and the system works out your fare.</li>
+          <li><strong>Environment monitoring:</strong> sensors around the island measure conditions such as rainfall and air quality.</li>
+          <li><strong>Digital healthcare:</strong> a patient can take a reading at home, such as blood pressure, and share it with a care team.</li>
+          <li><strong>The National Steps Challenge:</strong> a fitness tracker or phone counts your steps and sends the total to an app, which encourages you to keep moving.</li>
+          <li><strong>Assistive technology:</strong> devices support older people and people with disabilities. For example, a sensor at home can alert a family member if it detects no movement for a long time.</li>
+        </ul>
+        <p>These examples look very different, but they share a pattern: a device collects information, sends it somewhere, and something useful happens as a result.</p>
+      </section>
+
+      <!-- Slide 9 -->
+      <section id="growth" class="lesson">
+        <h1 tabindex="-1">3. How IoT has grown</h1>
+        <p>In the 1950s, a computer could fill a room and there were only a few thousand of them. Since then, computers have become smaller and cheaper, so they can now be built into watches, cars and light bulbs. The number of connected devices has risen faster and faster.</p>
+        <table>
+          <caption>Rough number of devices over time</caption>
+          <thead>
+            <tr><th scope="col">Year</th><th scope="col">Devices</th><th scope="col">Typical device</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">1950</th><td>5,000</td><td>Room-sized computer</td></tr>
+            <tr><th scope="row">1975</th><td>10,000</td><td>Desktop computer</td></tr>
+            <tr><th scope="row">2003</th><td>500 million</td><td>Laptop</td></tr>
+            <tr><th scope="row">2009</th><td>2.5 billion</td><td>Smartphone and tablet</td></tr>
+            <tr><th scope="row">2014</th><td>10 billion</td><td>Smart TV and electric car</td></tr>
+            <tr><th scope="row">2020</th><td>30 billion</td><td>Smart home and smartwatch</td></tr>
+            <tr><th scope="row">2050</th><td>Over 100 billion (forecast)</td><td>Connected shopping and energy</td></tr>
+          </tbody>
+        </table>
+        <p>Treat these numbers as rough estimates. Different studies count different things as a “connected device”, so their totals can be far apart. The trend is what matters: we have gone from a few large computers to billions of small connected objects.</p>
+      </section>
+
+      <!-- Slide 12 -->
+      <section id="data-journey" class="lesson">
+        <h1 tabindex="-1">4. How the data travels</h1>
+        <p>Lesson 1 described IoT as a network of everyday objects. We can now be more exact: IoT is a network of physical objects, or “things”, that have <strong>sensors</strong> and an <strong>internet connection</strong>. This lets them collect data and exchange it through <strong>cloud services</strong>.</p>
+        <p>To see how, follow one reading from a smart fan in a bedroom:</p>
+        <ol>
+          <li><strong>Thing or device:</strong> the fan’s sensor measures 31&nbsp;°C.</li>
+          <li><strong>Gateway:</strong> the reading goes over the wireless network to a gateway, which passes it on to the internet. At home, this job is often done by the Wi-Fi router.</li>
+          <li><strong>Cloud:</strong> the reading is received and stored with earlier ones.</li>
+          <li><strong>Analytics:</strong> software looks for meaning in the readings. Here, it notices that the room has been getting hotter for an hour.</li>
+          <li><strong>User interface:</strong> an app on your phone shows the temperature and sends an alert: “Your bedroom is hot. Turn on the fan?”</li>
+        </ol>
+        <p>Real systems vary. Some devices connect straight to the internet, and some make simple decisions themselves without waiting for the cloud.</p>
+        <h2>Key terms</h2>
+        <dl>
+          <dt>Gateway</dt>
+          <dd>A device that joins two networks and passes data between them.</dd>
+          <dt>Cloud</dt>
+          <dd>Computers in data centres that you use over the internet to store and process data.</dd>
+          <dt>Analytics</dt>
+          <dd>Examining data to find patterns or decide what to do.</dd>
+          <dt>User interface</dt>
+          <dd>The part a person sees and uses, such as an app or a web page.</dd>
+        </dl>
+      </section>
+
+      <!-- Slide 13 -->
+      <section id="things" class="lesson">
+        <h1 tabindex="-1">5. What counts as a Thing?</h1>
+        <p>Almost any object can become a “Thing”: a lamp, a car, a door lock, even a building. What matters is what it can do once it is connected. A Thing is:</p>
+        <ul>
+          <li><strong>Readable:</strong> other devices can get information from it.</li>
+          <li><strong>Recognisable:</strong> it has its own identity, so it isn’t confused with a similar device.</li>
+          <li><strong>Locatable:</strong> the system can find out where it is.</li>
+          <li><strong>Addressable:</strong> it has an address on the network, so messages can reach it.</li>
+          <li><strong>Controllable:</strong> it can be given instructions over the internet.</li>
+        </ul>
+        <p>Things collect useful data and pass it to other devices <strong>autonomously</strong>, which means without a person having to step in each time.</p>
+        <h2>Example: a shared bicycle</h2>
+        <p>Imagine a rental bicycle with a smart lock. The app can check whether it is free (readable), tell it apart from every other bicycle (recognisable) and show it on a map (locatable). When you pay, the system sends a message to that one lock (addressable), telling it to open (controllable).</p>
+        <p>Things come in two main kinds, sensors and actuators. The next lesson compares them.</p>
+      </section>
+
+      <!-- Slide 14 -->
+      <section id="sensors-actuators" class="lesson">
+        <h1 tabindex="-1">6. Sensors and actuators</h1>
+        <p>A <strong>sensor</strong> senses: it measures something about its surroundings. An <strong>actuator</strong> acts: it receives a command and makes something happen. Between them, a <strong>control centre</strong> decides what to do.</p>
+        <h2>Example: watering a garden</h2>
+        <ol>
+          <li>A soil moisture sensor detects that the soil is already wet enough.</li>
+          <li>The reading is sent over the network to the control centre.</li>
+          <li>The control centre sends a command to the water pump.</li>
+          <li>The pump, which is the actuator, switches off and stops delivering water.</li>
+        </ol>
+        <p>When the soil dries out, the same steps can switch the pump back on.</p>
+        <h2>More examples</h2>
+        <table>
+          <caption>Sensors and actuators you might find at home</caption>
+          <thead>
+            <tr><th scope="col">Sensors measure</th><th scope="col">Actuators do</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Temperature sensor: how hot the room is</td><td>Fan: moves the air</td></tr>
+            <tr><td>Light sensor: how bright it is</td><td>Lamp: lights the room</td></tr>
+            <tr><td>Motion sensor: whether someone is moving</td><td>Buzzer: sounds an alarm</td></tr>
+          </tbody>
+        </table>
+        <p>One product can contain both. A smart air conditioner senses the temperature and also cools the room.</p>
+      </section>
+
+      <!-- Slide 15 -->
+      <section id="internet" class="lesson">
+        <h1 tabindex="-1">7. What is the internet?</h1>
+        <p>The <strong>internet</strong> is a global network that connects billions of devices so they can exchange data, news and information. It is really a network of networks: your home, your school and a company’s data centre each have their own, and the internet joins them together.</p>
+        <p>At home, a router links your laptop, phone, games console and television to the internet. A smart fan or lock can join in the same way.</p>
+        <p>This is what puts the “internet” in the Internet of Things. The device and the person using it don’t need to be in the same place. You can check that your front door is locked from the other side of the world, as long as both the lock and your phone are online.</p>
+      </section>
+
+      <!-- Slide 17 -->
+      <section id="coming-home" class="lesson">
+        <h1 tabindex="-1">8. A smart home in action</h1>
+        <p>Here is how several Things can work together when you drive home on a hot day.</p>
+        <ol>
+          <li>Your <strong>car</strong> tells your <strong>house</strong> that you are nearly there.</li>
+          <li>The house starts the <strong>air conditioner</strong>, so the rooms are cool when you arrive.</li>
+          <li>As you reach the door, the <strong>smart lock</strong> opens it for you.</li>
+          <li>The <strong>lights</strong> switch on automatically.</li>
+          <li>The <strong>fridge</strong> updates your <strong>phone</strong> with a list of fresh food you need to buy.</li>
+        </ol>
+        <p>You didn’t press a single button. Each device shared a piece of information, and another device used it.</p>
+        <h2>Think about it</h2>
+        <p>Look at the story again. What did something have to sense at each step, and what acted as a result? For example, the car sensed its location, and the air conditioner acted.</p>
+      </section>
+
+      <!-- Slide 18 -->
+      <section id="inside-a-thing" class="lesson">
+        <h1 tabindex="-1">9. Inside a Thing</h1>
+        <p>Look inside a typical sensing device and you will find three main parts. Data passes through them in this order:</p>
+        <ol>
+          <li><strong>Sensor:</strong> takes the measurement, such as a temperature.</li>
+          <li><strong>Microcontroller:</strong> processes the measurement.</li>
+          <li><strong>Transceiver:</strong> sends the result out, often by Wi-Fi.</li>
+        </ol>
+        <p>You can compare them to a person. The sensor is like your senses, the microcontroller is like your brain, and the transceiver is like your voice and ears.</p>
+        <h2>A closer look at the microcontroller</h2>
+        <p>A microcontroller is a tiny computer on a single chip. It has its own small parts:</p>
+        <ul>
+          <li><strong>CPU</strong> (central processing unit): carries out the instructions in the program.</li>
+          <li><strong>Memory:</strong> holds the program and the data it is using.</li>
+          <li><strong>Input and output ports:</strong> connect the chip to other parts, such as sensors.</li>
+          <li><strong>Clock:</strong> sends out a steady beat that keeps everything in step.</li>
+          <li><strong>Bus system:</strong> the shared pathways that carry data between these parts.</li>
+        </ul>
+      </section>
+
+      <!-- Slide 19 -->
+      <section id="what-parts-do" class="lesson">
+        <h1 tabindex="-1">10. What each part does</h1>
+        <p>Each of the three parts from the last lesson has its own job, and each one hands its result to the next.</p>
+        <h2>The sensor</h2>
+        <p>The sensor picks up something about the environment, such as temperature, moisture or motion. It passes that data to the microcontroller.</p>
+        <h2>The microcontroller</h2>
+        <p>The microcontroller converts the data into a form that can be transmitted. A sensor’s raw signal means little on its own, so the microcontroller might turn it into a clear message such as “bedroom, 31&nbsp;°C”. It then passes the formatted data to the transceiver.</p>
+        <p>Students often build this part with an <strong>Arduino</strong> or a <strong>Raspberry Pi</strong>. Both can do the job, but they are different. A typical Arduino board is built around a microcontroller and runs one program at a time. A typical Raspberry Pi is a small but complete computer with its own operating system.</p>
+        <h2>The transceiver</h2>
+        <p>The transceiver connects the Thing to the network and forwards the formatted data to cloud services. Its name combines “transmitter” and “receiver”, because it can both send and receive.</p>
+        <p>From there, the data continues on the journey you followed in lesson 4.</p>
+      </section>
+
+      <section id="quiz" class="lesson">
+        <h1 tabindex="-1">Recap and quiz</h1>
+        <h2>The main ideas</h2>
+        <ul>
+          <li>IoT is a network of everyday objects that collect and share data.</li>
+          <li>Data typically travels from the Thing to a gateway, the cloud, analytics and then a user interface.</li>
+          <li>Sensors measure, actuators act, and a control centre decides between them.</li>
+          <li>Inside a sensing device, data passes from the sensor to the microcontroller to the transceiver.</li>
+        </ul>
+        <h2>Quiz</h2>
+        <p>Answer all six questions, then check your score. Your answers are not saved or sent anywhere.</p>
+        <noscript><p>The quiz needs JavaScript to check your answers.</p></noscript>
+
+        <!-- data-answer holds the value of the correct choice. -->
+        <form id="quiz-form" novalidate>
+          <fieldset data-answer="b">
+            <legend>1. Which of these is part of the Internet of Things?</legend>
+            <label><input type="radio" name="q1" value="a"> A desk lamp with a brighter bulb than usual</label>
+            <label><input type="radio" name="q1" value="b"> A rubbish bin that tells the cleaning team when it is full</label>
+            <label><input type="radio" name="q1" value="c"> A pocket calculator that runs on solar power</label>
+            <label><input type="radio" name="q1" value="d"> A laptop that has never been connected to a network</label>
+            <p class="feedback" hidden><strong class="result"></strong> The bin senses something about itself and shares it over a network. The others may be useful or clever, but they don’t share data.</p>
+          </fieldset>
+
+          <fieldset data-answer="d">
+            <legend>2. A smart water meter uses the kind of system shown in lesson 4. Where does its reading go first after leaving the meter?</legend>
+            <label><input type="radio" name="q2" value="a"> The analytics software</label>
+            <label><input type="radio" name="q2" value="b"> The app on your phone</label>
+            <label><input type="radio" name="q2" value="c"> The cloud</label>
+            <label><input type="radio" name="q2" value="d"> The gateway</label>
+            <p class="feedback" hidden><strong class="result"></strong> The gateway links the meter’s local network to the internet, so the reading passes through it before reaching the cloud.</p>
+          </fieldset>
+
+          <fieldset data-answer="a">
+            <legend>3. A system studies a week of fridge temperatures and works out that the fridge is slowly failing. Which stage is this?</legend>
+            <label><input type="radio" name="q3" value="a"> Analytics</label>
+            <label><input type="radio" name="q3" value="b"> Gateway</label>
+            <label><input type="radio" name="q3" value="c"> Sensor</label>
+            <label><input type="radio" name="q3" value="d"> User interface</label>
+            <p class="feedback" hidden><strong class="result"></strong> Analytics finds meaning in the data. The sensor only takes each reading, and the user interface only shows you the result.</p>
+          </fieldset>
+
+          <fieldset data-answer="c">
+            <legend>4. An automatic door has a motor that slides it open. What is the motor?</legend>
+            <label><input type="radio" name="q4" value="a"> A sensor, because it notices people</label>
+            <label><input type="radio" name="q4" value="b"> A gateway, because people pass through it</label>
+            <label><input type="radio" name="q4" value="c"> An actuator, because it makes something move</label>
+            <label><input type="radio" name="q4" value="d"> A control centre, because it decides when to open</label>
+            <p class="feedback" hidden><strong class="result"></strong> The motor carries out a command by moving the door. Noticing people is the job of a separate motion sensor.</p>
+          </fieldset>
+
+          <fieldset data-answer="b">
+            <legend>5. In a greenhouse, the sensor correctly reports wet soil and the control centre sends “switch off”. The pump receives the command but keeps running. What has most likely failed?</legend>
+            <label><input type="radio" name="q5" value="a"> The sensor</label>
+            <label><input type="radio" name="q5" value="b"> The actuator</label>
+            <label><input type="radio" name="q5" value="c"> The control centre</label>
+            <label><input type="radio" name="q5" value="d"> The network</label>
+            <p class="feedback" hidden><strong class="result"></strong> Sensing, deciding and sending all worked. The pump is the actuator, and it did not act on the command it received.</p>
+          </fieldset>
+
+          <fieldset data-answer="d">
+            <legend>6. A device measures the temperature and its microcontroller prepares the message correctly, but the message never leaves the device. Which part should you check first?</legend>
+            <label><input type="radio" name="q6" value="a"> The temperature sensor</label>
+            <label><input type="radio" name="q6" value="b"> The microcontroller’s memory</label>
+            <label><input type="radio" name="q6" value="c"> The cloud service</label>
+            <label><input type="radio" name="q6" value="d"> The transceiver</label>
+            <p class="feedback" hidden><strong class="result"></strong> The transceiver sends the prepared message out of the device, so it is the first part to check.</p>
+          </fieldset>
+
+          <p id="quiz-message" role="status" tabindex="-1"></p>
+          <button type="submit" id="check-button">Check my answers</button>
+          <button type="reset" id="retry-button" hidden>Try again</button>
+        </form>
+      </section>
+
+      <nav id="pager" class="pager" aria-label="Previous and next lesson" hidden>
+        <a id="previous-link" href="#start"></a>
+        <a id="next-link" href="#start"></a>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>
