@@ -28,14 +28,34 @@ themeButton.hidden = false;
 
 const lessons = [...document.querySelectorAll(".lesson")];
 const menu = document.getElementById("lesson-menu");
+const menuButton = document.getElementById("menu-button");
 const menuLinks = [...menu.querySelectorAll("a")];
 const previousLink = document.getElementById("previous-link");
 const nextLink = document.getElementById("next-link");
-const wideScreen = window.matchMedia("(min-width: 48rem)");
+const progress = document.getElementById("progress");
+const progressBars = [...progress.children];
 const courseTitle = document.title;
 
 function headingOf(lesson) {
   return lesson.querySelector("h1").textContent;
+}
+
+function setMenuOpen(isOpen) {
+  menu.hidden = !isOpen;
+  menuButton.setAttribute("aria-expanded", String(isOpen));
+}
+
+// The start page is number 0, so a lesson's position is also its number.
+// The quiz comes after the last lesson, so it shows every bar filled.
+function showProgress(position) {
+  const total = progressBars.length;
+  progressBars.forEach((bar, index) => {
+    bar.classList.toggle("reached", index < position);
+  });
+  let label = `Lesson ${position} of ${total}`;
+  if (position === 0) label = `Before lesson 1 of ${total}`;
+  if (position > total) label = `After lesson ${total} of ${total}`;
+  progress.setAttribute("aria-label", label);
 }
 
 function setPagerLink(link, lesson, label) {
@@ -64,24 +84,28 @@ function showLesson() {
   });
   setPagerLink(previousLink, lessons[index - 1], "Previous");
   setPagerLink(nextLink, lessons[index + 1], "Next");
+  showProgress(index);
   document.title = `${headingOf(current)} | ${courseTitle}`;
   return current;
 }
 
 window.addEventListener("hashchange", () => {
   const current = showLesson();
-  menu.open = wideScreen.matches;
   // Move focus to the heading so keyboards and screen readers start there.
   current.querySelector("h1").focus({ preventScroll: true });
-  // On phones the menu is above the lesson, so start from the top of the page.
   window.scrollTo(0, 0);
 });
 
-wideScreen.addEventListener("change", () => {
-  menu.open = wideScreen.matches;
+menuButton.addEventListener("click", () => setMenuOpen(menu.hidden));
+
+// Choosing a lesson closes the list, even if it is the lesson already showing.
+menuLinks.forEach((link) => {
+  link.addEventListener("click", () => setMenuOpen(false));
 });
 
-menu.open = wideScreen.matches;
+setMenuOpen(false);
+menuButton.hidden = false;
+progress.hidden = false;
 document.getElementById("pager").hidden = false;
 showLesson();
 
